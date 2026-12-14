@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#171b16"><title>Última Linha: Sobrevivência</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30372b 0,#171b16 62%);color:#eee;font-family:system-ui,Arial,sans-serif;user-select:none}header{padding:12px 14px;background:linear-gradient(110deg,#252c23,#171b16);border-bottom:2px solid #a34632;box-shadow:0 4px 18px #0008;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:17px;margin:0;color:#e7c66c;letter-spacing:1px}.sub{font-size:10px;color:#a9aa9c}.resources{font-size:11px;text-align:right;line-height:1.7}.wrap{max-width:850px;margin:auto;padding:12px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}.tab,button{border:1px solid #73795a;background:linear-gradient(#3b4434,#293025);color:#eee;border-radius:6px;padding:10px 5px;font-weight:700;font-size:12px;box-shadow:0 2px 4px #0005;transition:filter .15s,transform .15s}.tab.active{background:linear-gradient(#925138,#603526);border-color:#e1b85c;color:#ffe7a1;box-shadow:inset 0 1px #ffffff30,0 2px 7px #0006}.panel{background:linear-gradient(145deg,#2a3127,#20251f);border:1px solid #62684f;border-radius:9px;padding:12px;margin-bottom:10px;box-shadow:0 5px 14px #0005,inset 0 1px #ffffff0b}.hidden{display:none!important}.title{font-size:15px;color:#e7c66c;font-weight:800;margin:0 0 10px}.muted{color:#aaa;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{background:linear-gradient(145deg,#394232,#293025);border:1px solid #687052;border-radius:8px;padding:10px;box-shadow:0 3px 8px #0004}.card h3{font-size:13px;margin:0 0 5px}.card p{font-size:11px;color:#c4c4b8;margin:4px 0}.card button{width:100%;margin-top:7px}.primary{background:linear-gradient(#a35436,#713a29);border-color:#d08a4b}.gold{color:#f3d276}.good{color:#91c77a}.bad{color:#e77c68}canvas{width:100%;height:auto;display:block;border:2px solid #a58a56;border-radius:7px;image-rendering:pixelated;background:#b78943;box-shadow:0 5px 18px #0009}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.bar{height:8px;background:#444;border-radius:8px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:#a74432}.unitbtn{flex:1}.small{font-size:10px}.mission{padding:9px;border-left:3px solid #b64c36;background:#30372b;margin:7px 0;font-size:12px}.footer{font-size:10px;color:#8e9384;text-align:center;padding:8px}.wide{width:100%}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{grid-template-columns:repeat(5,1fr)}}
+</style></head><body>
+<header><div><h1>⚔ ÚLTIMA LINHA</h1><div class="sub">SOBREVIVA. RECRUTE. RESISTA.</div></div><div class="resources"><span>🪙 <b id="coins">150</b></span> &nbsp; <span>⛽ <b id="fuel">5</b></span><br><span>📦 <b id="supplies">30</b></span> &nbsp; <span>⚡ <b id="energy">100</b></span></div></header>
+<main class="wrap">
+<nav class="tabs"><button class="tab active" data-tab="map">🗺 MAPA</button><button class="tab" data-tab="battle">⚔ BATALHA</button><button class="tab" data-tab="team">👥 EQUIPE</button><button class="tab" data-tab="armory">🔧 ARSENAL</button><button class="tab" data-tab="base">🏚 BASE</button></nav>
+<section id="map" class="screen">
+<div class="panel"><p class="title">CAMPANHA — VALE DA MORTE</p><p class="muted">Explore os arredores, reúna recursos e abra caminho até a zona de evacuação.</p><div id="maplist"></div></div>
+<div class="panel"><div class="row"><b>Progresso da campanha</b><b class="gold" id="campaign">1 / 8</b></div><div class="bar"><i id="campaignbar" style="width:12.5%"></i></div><p class="muted">Cada setor concluído libera uma nova missão e recompensas.</p></div>
+</section>
+<section id="battle" class="screen hidden">
+<div class="panel"><div class="row"><b id="battleTitle">Setor 01 — Estrada abandonada</b><b class="gold" id="wave">ONDA 1</b></div><canvas id="game" width="800" height="390"></canvas><div class="row small"><span>🚌 Ônibus: <b id="bus">100%</b></span><span>☠ Eliminados: <b id="kills">0</b></span><span>⚡ <b id="battleEnergy">100</b></span></div><div class="bar"><i id="busbar" style="width:100%"></i></div>
+<div class="row" style="margin-top:8px"><button class="unitbtn" data-unit="scout">Batedor<br>15 ⚡</button><button class="unitbtn" data-unit="rifle">Fuzileiro<br>25 ⚡</button><button class="unitbtn" data-unit="medic">Médico<br>35 ⚡</button><button class="unitbtn" data-unit="heavy">Pesado<br>50 ⚡</button></div>
+<div class="row" style="margin-top:8px"><button class="primary wide" id="deploy">ENVIAR UNIDADE</button><button id="pause" class="wide">PAUSAR</button></div><p class="muted" id="battlemsg">Envie unidades para proteger o ônibus. Os sobreviventes atacam automaticamente.</p></div>
+</section>
+<section id="team" class="screen hidden"><div class="panel"><p class="title">QUARTEL — SOBREVIVENTES</p><p class="muted">Recrute e melhore sua equipe. Cada classe tem atributos próprios.</p><div id="teamlist" class="grid"></div></div></section>
+<section id="armory" class="screen hidden"><div class="panel"><p class="title">ARSENAL E EQUIPAMENTOS</p><p class="muted">Aprimore o poder de combate e a proteção da equipe.</p><div id="gearlist" class="grid"></div></div></section>
+<section id="base" class="screen hidden"><div class="panel"><p class="title">ABRIGO — CENTRO DE OPERAÇÕES</p><div id="baselist" class="grid"></div></div><div class="panel"><p class="title">DADOS DO JOGO</p><p class="muted" id="saveinfo">Progresso salvo automaticamente neste dispositivo.</p><button class="wide" id="save">SALVAR AGORA</button><button class="wide" id="reset" style="margin-top:7px">APAGAR PROGRESSO</button></div></section>
+<div class="footer">JOGO ORIGINAL DE ESTRATÉGIA • PIXEL ART • PROTÓTIPO ANDROID</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='ultimaLinhaSaveV1';
+const defaults=()=>({coins:150,fuel:5,supplies:30,energy:100,level:1,unlocked:1,upgrades:{damage:0,armor:0,energy:0},owned:['rifle'],gear:[],wins:0});
+let data=(()=>{try{return {...defaults(),...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){return defaults()}})();
+const classes={scout:{name:'Batedor',cost:15,hp:65,damage:12,speed:1.7,range:38,desc:'Rápido e barato; combate próximo.'},rifle:{name:'Fuzileiro',cost:25,hp:100,damage:18,speed:1,range:130,desc:'Unidade equilibrada de médio alcance.'},medic:{name:'Médico',cost:35,hp:85,damage:7,speed:.8,range:90,desc:'Dá suporte e recupera aliados.'},heavy:{name:'Pesado',cost:50,hp:230,damage:27,speed:.5,range:48,desc:'Alta resistência e dano.'}};
+const missions=['Estrada abandonada','Posto de combustível','Fazenda isolada','Distrito industrial','Hospital municipal','Base militar','Centro da cidade','Zona de evacuação'];
+const gear=[{id:'vest',name:'Colete reforçado',cost:100,desc:'+10% de resistência da equipe.'},{id:'scope',name:'Mira óptica',cost:120,desc:'+10% de dano das unidades.'},{id:'pack',name:'Mochila de campanha',cost:90,desc:'Recompensas de suprimentos maiores.'},{id:'helmet',name:'Capacete balístico',cost:110,desc:'+20 de vida para novas unidades.'}];
+function save(){localStorage.setItem(key,JSON.stringify(data));$('saveinfo').textContent='Salvo agora • '+new Date().toLocaleTimeString('pt-BR');hud()}
+function hud(){$('coins').textContent=data.coins;$('fuel').textContent=data.fuel;$('supplies').textContent=data.supplies;$('energy').textContent=Math.floor(data.energy);$('campaign').textContent=data.unlocked+' / 8';$('campaignbar').style.width=(data.unlocked/8*100)+'%'}
+function tab(t){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='battle')startBattle()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function map(){ $('maplist').innerHTML=missions.map((m,i)=>`<div class="mission row"><div><b>${i+1}. ${m}</b><div class="muted">${i<data.unlocked?'Setor disponível':'Setor bloqueado'} • Recompensa: ${60+i*15} moedas</div></div><button ${i+1>data.unlocked?'disabled':''} data-mission="${i+1}">${i+1>data.unlocked?'🔒':'JOGAR'}</button></div>`).join('');document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;tab('battle');$('battleTitle').textContent='Setor '+String(mission).padStart(2,'0')+' — '+missions[mission-1]})}
+function team(){ $('teamlist').innerHTML=Object.entries(classes).map(([id,c])=>`<div class="card"><h3>${c.name} ${data.owned.includes(id)?'✓':''}</h3><p>${c.desc}</p><p>Vida ${c.hp} • Dano ${c.damage}</p><button ${data.owned.includes(id)?'disabled':''} data-recruit="${id}">${data.owned.includes(id)?'RECRUTADO':'RECRUTAR • '+(c.cost*3)+' 🪙'}</button></div>`).join('');document.querySelectorAll('[data-recruit]').forEach(b=>b.onclick=()=>{let id=b.dataset.recruit,c=classes[id],cost=c.cost*3;if(data.coins<cost)return alert('Moedas insuficientes.');data.coins-=cost;data.owned.push(id);save();team()})}
+function armory(){ $('gearlist').innerHTML=gear.map(g=>`<div class="card"><h3>🧰 ${g.name} ${data.gear.includes(g.id)?'✓':''}</h3><p>${g.desc}</p><button ${data.gear.includes(g.id)?'disabled':''} data-gear="${g.id}">${data.gear.includes(g.id)?'EQUIPADO':'COMPRAR • '+g.cost+' 🪙'}</button></div>`).join('');document.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{let g=gear.find(x=>x.id===b.dataset.gear);if(data.coins<g.cost)return alert('Moedas insuficientes.');data.coins-=g.cost;data.gear.push(g.id);save();armory()})}
+function base(){let upgrades=[['damage','Treino de combate',100,'Aumenta o dano em 10% por nível.'],['armor','Oficina de proteção',100,'Aumenta a vida em 10% por nível.'],['energy','Gerador de energia',80,'Aumenta a energia máxima em 10.']];$('baselist').innerHTML=upgrades.map(([id,n,c,d])=>`<div class="card"><h3>⚙ ${n}</h3><p>${d}</p><p>Nível atual: ${data.upgrades[id]}</p><button data-up="${id}">MELHORAR • ${c+data.upgrades[id]*60} 🪙</button></div>`).join('')+`<div class="card"><h3>📦 Suprimentos</h3><p>Troque moedas por suprimentos para manter sua equipe.</p><button id="buySupply">COMPRAR 10 • 40 🪙</button></div><div class="card"><h3>⛽ Combustível</h3><p>Necessário para iniciar missões.</p><button id="buyFuel">COMPRAR 1 • 35 🪙</button></div>`;document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{let id=b.dataset.up,c=100+data.upgrades[id]*60;if(data.coins<c)return alert('Moedas insuficientes.');data.coins-=c;data.upgrades[id]++;save();base()});$('buySupply').onclick=()=>buy('supplies',10,40);$('buyFuel').onclick=()=>buy('fuel',1,35)}
+function buy(k,n,c){if(data.coins<c)return alert('Moedas insuficientes.');data.coins-=c;data[k]+=n;save();base()}
+let mission=1,selected='rifle',running=false,paused=false,frame=0,energy=100,bus=100,kills=0,z=[],s=[],shots=[],spawn=0;
+const canvas=$('game'),ctx=canvas.getContext('2d');
+const battleArt=new Image(); battleArt.src='battle-art.jpg';
+function startBattle(){if(running)return;ended=false;running=true;paused=false;energy=Math.min(100+data.upgrades.energy*10,data.energy);bus=100;kills=0;z=[];s=[];shots=[];spawn=0;frame=0;$('battlemsg').textContent='Defenda o ônibus!';requestAnimationFrame(loop)}
+function draw(){
+ // Arte de batalha detalhada em pixel art
+ if(battleArt.complete && battleArt.naturalWidth){ctx.drawImage(battleArt,0,0,800,390);}
+ else {ctx.fillStyle='#76513a';ctx.fillRect(0,0,800,390);}
+ // sombra sob unidades
+ function dude(o,isZombie){
+   const x=Math.round(o.x),y=Math.round(o.y),walk=Math.sin((frame+x)*.12)*2;
+   ctx.fillStyle='rgba(43,34,24,.35)';ctx.beginPath();ctx.ellipse(x,y+13,13,4,0,0,Math.PI*2);ctx.fill();
+   // pernas e botas
+   ctx.fillStyle=isZombie?'#454238':'#34372f';ctx.fillRect(x-6,y-1,5,13+walk);ctx.fillRect(x+2,y-1,5,13-walk);
+   ctx.fillStyle='#25251f';ctx.fillRect(x-8,y+10+walk,8,4);ctx.fillRect(x+1,y+10-walk,8,4);
+   // tronco e colete
+   ctx.fillStyle=isZombie?'#788b60':o.color;ctx.fillRect(x-8,y-20,17,21);
+   if(!isZombie){ctx.fillStyle='#303d32';ctx.fillRect(x-6,y-17,13,13);ctx.fillStyle='#b2a06b';ctx.fillRect(x-2,y-16,5,4);ctx.fillRect(x-2,y-8,5,3)}
+   else{ctx.fillStyle='#5c6346';ctx.fillRect(x-5,y-13,10,5);ctx.fillStyle='#6b3e34';ctx.fillRect(x+4,y-5,4,5)}
+   // braços
+   ctx.fillStyle=isZombie?'#89996c':'#c69b73';ctx.fillRect(x-12,y-17,4,15);ctx.fillRect(x+8,y-16,4,14);
+   // cabeça
+   ctx.fillStyle=isZombie?'#a3b47b':'#d2ad83';ctx.fillRect(x-7,y-30,15,12);
+   ctx.fillStyle=isZombie?'#65734e':'#6e503a';ctx.fillRect(x-8,y-31,16,4);
+   ctx.fillStyle='#25251f';ctx.fillRect(x-4,y-25,3,3);ctx.fillRect(x+3,y-25,3,3);
+   if(isZombie){ctx.fillStyle='#b94c37';ctx.fillRect(x-2,y-18,4,3)}
+   else{ctx.fillStyle='#c4b47c';ctx.fillRect(x-5,y-12,10,2);ctx.fillStyle='#343a30';ctx.fillRect(x+9,y-11,18,3);ctx.fillStyle='#77715c';ctx.fillRect(x+24,y-12,4,5)}
+   // barra de vida com contorno
+   ctx.fillStyle='#211f1b';ctx.fillRect(x-12,y-39,25,5);ctx.fillStyle='#d54c3b';ctx.fillRect(x-11,y-38,23,3);ctx.fillStyle='#71bb57';ctx.fillRect(x-11,y-38,22*Math.max(0,o.hp/o.max),3);
+ }
+ s.forEach(o=>dude(o,false));z.forEach(o=>dude(o,true));
+ // projéteis com brilho
+ shots.forEach(o=>{ctx.fillStyle='rgba(255,184,67,.3)';ctx.fillRect(o.x-4,o.y-3,15,9);ctx.fillStyle='#fff0a0';ctx.fillRect(o.x,o.y,8,3);ctx.fillStyle='#fff';ctx.fillRect(o.x+5,o.y,3,2)});
+ // vinheta e grão sutil para clima de jogo
+ const vignette=ctx.createRadialGradient(400,190,100,400,190,490);vignette.addColorStop(.65,'rgba(25,20,15,0)');vignette.addColorStop(1,'rgba(25,20,15,.35)');ctx.fillStyle=vignette;ctx.fillRect(0,0,800,390);
+}function loop(){if(!running)return;if(!paused&&!ended){frame++;energy=Math.min(100+data.upgrades.energy*10,energy+.055);spawn--;if(spawn<=0&&z.length<7+mission){let hp=75+mission*8;z.push({x:790,y:225+Math.random()*35,hp,max:hp,speed:.55+Math.random()*.25,damage:.6+mission*.04});spawn=90+Math.random()*80}
+s.forEach(o=>{let target=z.find(q=>q.x-o.x<o.range&&q.x>=o.x);if(target){o.cool--;if(o.cool<=0){if(o.range>80)shots.push({x:o.x+10,y:o.y-10,target,damage:o.damage});else target.hp-=o.damage;o.cool=o.rate}}else o.x=Math.min(750,o.x+o.speed)});
+z.forEach(o=>{let target=s.find(q=>Math.abs(q.x-o.x)<22);if(target){target.hp-=o.damage*.025;if(target.hp<=0)s=s.filter(q=>q!==target)}else if(o.x<160)bus-=o.damage*.018;else o.x-=o.speed});
+shots.forEach(b=>{b.x+=7;if(b.target&&z.includes(b.target)&&b.x>=b.target.x){b.target.hp-=b.damage;b.done=true}});shots=shots.filter(b=>!b.done);z=z.filter(o=>{if(o.hp<=0){kills++;return false}return true});
+if(kills>=8+mission*2){ended=true;running=false;let reward=60+mission*15;data.coins+=reward;data.supplies+=5;data.wins++;if(mission===data.unlocked&&data.unlocked<8)data.unlocked++;$('battlemsg').textContent='SETOR CONCLUÍDO! Recompensa: '+reward+' moedas e 5 suprimentos.';save();map()}
+if(bus<=0){bus=0;ended=true;running=false;$('battlemsg').textContent='O ônibus foi destruído. Reorganize a equipe e tente novamente.'}
+}
+draw();$('bus').textContent=Math.ceil(bus)+'%';$('busbar').style.width=Math.max(0,bus)+'%';$('kills').textContent=kills;$('battleEnergy').textContent=Math.floor(energy);$('wave').textContent='ONDA '+mission;requestAnimationFrame(loop)}
+let ended=false;
+document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.style.borderColor=x===b?'#e1b85c':'#62664d')});
+$('deploy').onclick=()=>{if(!running||paused)return;let c=classes[selected];if(!data.owned.includes(selected))return $('battlemsg').textContent='Essa classe ainda não foi recrutada no quartel.';if(energy<c.cost)return $('battlemsg').textContent='Energia insuficiente.';if(data.supplies<1)return $('battlemsg').textContent='Sem suprimentos! Compre mais no abrigo.';energy-=c.cost;data.energy=Math.floor(energy);data.supplies--;let hp=c.hp+(data.gear.includes('helmet')?20:0);hp*=1+data.upgrades.armor*.1+(data.gear.includes('vest')?.1:0);let damage=c.damage*(1+data.upgrades.damage*.1+(data.gear.includes('scope')?.1:0));s.push({x:165,y:220+Math.random()*30,hp,max:hp,damage,range:c.range,speed:c.speed,rate:selected==='rifle'?35:selected==='shotgun'?70:45,cool:0,color:selected==='medic'?'#a7a7a0':selected==='heavy'?'#8b6551':selected==='scout'?'#b5a46b':'#49694b'});hud()};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'CONTINUAR':'PAUSAR'};
+$('save').onclick=save;$('reset').onclick=()=>{if(confirm('Apagar todo o progresso salvo?')){localStorage.removeItem(key);data=defaults();location.reload()}};
+let endedInit=false;map();team();armory();base();hud();draw();
+})();
+</script></body></html>
